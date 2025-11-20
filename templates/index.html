@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disk Scheduling Visualizer</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Disk Scheduling Visualizer</h1>
+
+    <div class="input-mode">
+        <label>
+            <input type="radio" name="mode" value="manual" checked onchange="toggleMode()"> Manual Input
+        </label>
+        <label>
+            <input type="radio" name="mode" value="random" onchange="toggleMode()"> Random Input
+        </label>
+    </div>
+
+
+    <div class="input-group">
+        <label>Disk Size:</label>
+        <input type="number" id="disk_size" value="200">
+    </div>
+    <div class="input-group">
+        <label>Initial Head Position:</label>
+        <input type="number" id="head_pos" value="50">
+    </div>
+    <div class="input-group">
+        <label>Request Sequence (comma-separated):</label>
+        <input type="text" id="requests" placeholder="e.g., 55,58,39,18">
+    </div>
+    <button id="generateRandom" onclick="generateRandom()" style="display:none;">Generate Random Requests</button>
+
+    <div class="input-group">
+        <label>Algorithm:</label>
+        <select id="algo">
+            <option>FCFS</option>
+            <option>SSTF</option>
+            <option>SCAN</option>
+            <option>C-SCAN</option>
+            <option>LOOK</option>
+            <option>C-LOOK</option>
+        </select>
+    </div>
+
+    <div class="buttons">
+        <button onclick="visualize()">Visualize</button>
+        <button onclick="compareAll()">Compare All</button>
+    </div>
+    
+
+
+    <div id="info"></div>
+    <div id="plots"></div>
+    <button onclick="exportGraph()" id='exportBtn'>Export Graph</button>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
